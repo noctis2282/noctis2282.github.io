@@ -55,10 +55,10 @@ const formulaire = () => {
     <label for="email">Ton adresse email</label>
     <div class="champ"><input id="email" type="email" required autocomplete="email" name="${esc(REGLAGES.newsletter.champEmail)}" placeholder="prenom@exemple.fr" ${ouvert ? "" : "disabled"}>
     <button type="submit" ${ouvert ? "" : "disabled"}>S'inscrire</button></div>
-    <p class="note">${ouvert ? "Un email par semaine. Ton adresse sert uniquement à ça, et tu peux te désinscrire dans chaque email." : "Les inscriptions ouvrent bientôt."}</p>
+    <p class="note">${ouvert ? "Un email par mois. Ton adresse sert uniquement à ça, et tu peux te désinscrire dans chaque email." : "Les inscriptions ouvrent bientôt."}</p>
     <input type="hidden" name="email_address_check" value=""><input type="hidden" name="locale" value="fr"><p class="retour" role="status"></p></form>`;
 };
-const bandeau = () => `<section class="lettre"><div><h2>Mes recos, chaque semaine</h2>
+const bandeau = () => `<section class="lettre"><div><h2>Mes recos, chaque mois</h2>
   <p>Ce que j'ai découvert, ce que ça m'a fait et ce que je te conseille, dans un seul email.</p></div>${formulaire()}</section>`;
 
 /* ---------- Pages ---------- */
@@ -102,7 +102,7 @@ function fiche(a) {
   </div></article>${meme.length ? `<section class="page suite"><h2>Dans la même catégorie</h2><ul class="grille">${meme.map(carte).join("")}</ul></section>` : ""}`;
 }
 const inscription = () => `<section class="page simple"><h1>Inscris-toi</h1>
-  <p class="gros">Chaque semaine, un email avec tout ce que j'ai vu, écouté et aimé.</p>${formulaire()}</section>`;
+  <p class="gros">Chaque mois, un email avec tout ce que j'ai vu, écouté et aimé.</p>${formulaire()}</section>`;
 const support = () => `<section class="page simple"><h1>Support</h1>
   <p class="gros">Une question, un problème, une œuvre à me conseiller ? Écris-moi.</p>
   ${REGLAGES.emailSupport ? `<p><a class="mail" href="mailto:${esc(REGLAGES.emailSupport)}">${esc(REGLAGES.emailSupport)}</a></p>` : `<p class="note">L'adresse email arrive bientôt.</p>`}</section>`;
@@ -203,7 +203,7 @@ bt.onclick = () => {
 };
 majTheme();
 $("#reseaux").innerHTML = Object.entries(REGLAGES.reseaux).filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
-// Inscription à l'email de la semaine : envoyée à Brevo sans quitter la page
+// Inscription à l'email du mois : envoyée à Brevo sans quitter la page
 document.addEventListener("submit", async e => {
   const f = e.target.closest(".inscrire"); if (!f) return;
   e.preventDefault();
