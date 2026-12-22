@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noctis</title>
+<meta name="description" content="Films, séries, animés et musique : ce que j'ai ressenti, et à qui je le conseille.">
+<link rel="icon" href="images/icone.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=krona-one:400|bruno-ace:400|figtree:400,500,600&display=swap">
+<link rel="stylesheet" href="logo.css">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("noctis-theme")==="nuit")document.documentElement.dataset.theme="nuit"}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="#/" aria-label="Noctis, accueil"></a>
+  <nav class="cats" aria-label="Catégories">
+    <a href="#/films">Films</a>
+    <a href="#/series">Séries</a>
+    <a href="#/animes">Animés</a>
+    <a href="#/musique">Musique</a>
+  </nav>
+  <div class="tools">
+    <a class="support-link" href="#/support">Support</a>
+    <button class="theme" type="button" aria-pressed="false" aria-label="Mode nuit"><i></i></button>
+    <a class="pill" href="#/inscription">S'inscrire</a>
+  </div>
+</header>
+<main id="contenu" tabindex="-1"></main>
+<footer class="foot">
+  <a class="logo" href="#/" aria-label="Noctis, accueil"></a>
+  <p id="reseaux"></p>
+  <p><a href="#/inscription">Inscription</a><a href="#/support">Support</a></p>
+</footer>
+<noscript><p style="padding:40px">Active JavaScript pour afficher les avis.</p></noscript>
+<script src="contenu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
