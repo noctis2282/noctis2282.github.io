@@ -55,7 +55,7 @@ const formulaire = () => {
     <label for="email">Ton adresse email</label>
     <div class="champ"><input id="email" type="email" required autocomplete="email" name="${esc(REGLAGES.newsletter.champEmail)}" placeholder="prenom@exemple.fr" ${ouvert ? "" : "disabled"}>
     <button type="submit" ${ouvert ? "" : "disabled"}>S'inscrire</button></div>
-    <p class="note">${ouvert ? "Un email par mois. Ton adresse sert uniquement à ça, et tu peux te désinscrire dans chaque email." : "Les inscriptions ouvrent bientôt."}</p>
+    <p class="note">${ouvert ? "Un email par mois. Ton adresse sert uniquement à ça, et tu peux te désinscrire dans chaque email. <a href='#/confidentialite'>Confidentialité</a>" : "Les inscriptions ouvrent bientôt."}</p>
     <input type="hidden" name="email_address_check" value=""><input type="hidden" name="locale" value="fr"><p class="retour" role="status"></p></form>`;
 };
 const bandeau = () => `<section class="lettre"><div><h2>Mes recos, chaque mois</h2>
@@ -106,6 +106,15 @@ const inscription = () => `<section class="page simple"><h1>Inscris-toi</h1>
 const support = () => `<section class="page simple"><h1>Support</h1>
   <p class="gros">Une question, un problème, une œuvre à me conseiller ? Écris-moi.</p>
   ${REGLAGES.emailSupport ? `<p><a class="mail" href="mailto:${esc(REGLAGES.emailSupport)}">${esc(REGLAGES.emailSupport)}</a></p>` : `<p class="note">L'adresse email arrive bientôt.</p>`}</section>`;
+const confidentialite = () => `<section class="page simple legal"><h1>Tes données</h1>
+  <p class="gros">Je récolte le minimum : ton adresse email, si tu t'inscris.</p>
+  <h2>Qui s'en occupe</h2><p>Noctis, le créateur de ce site. Pour toute question : <a href="mailto:${esc(REGLAGES.emailSupport)}">${esc(REGLAGES.emailSupport)}</a>.</p>
+  <h2>À quoi sert ton adresse</h2><p>À t'envoyer un email par mois avec mes découvertes, et rien d'autre. Elle n'est ni vendue ni prêtée. Tu ne reçois rien tant que tu n'as pas confirmé ton inscription dans le premier email.</p>
+  <h2>Où elle est gardée</h2><p>Chez Brevo, le service qui envoie les emails. Brevo me donne aussi des statistiques, comme les ouvertures et les clics.</p>
+  <h2>Combien de temps</h2><p>Jusqu'à ta désinscription. Tu peux te désinscrire avec le lien présent dans chaque email du mois. Pour que ton adresse soit complètement effacée, écris-moi.</p>
+  <h2>Quand tu visites le site</h2><p>Je n'utilise ni publicité ni outil de mesure d'audience. Ton choix entre le jour et la nuit est retenu dans ton navigateur, et ne m'est pas envoyé. Le site est hébergé par GitHub et les polices viennent de Bunny Fonts : comme pour tout site, ces services reçoivent ton adresse IP pour t'envoyer les pages.</p>
+  <h2>Tes droits</h2><p>Tu peux demander à voir, corriger ou effacer tes données, ou retirer ton accord à tout moment, en m'écrivant. Si ma réponse ne te convient pas, tu peux t'adresser à la <a href="https://www.cnil.fr/" target="_blank" rel="noopener">CNIL</a>.</p>
+  <p class="note">Mise à jour : 22 décembre 2026</p></section>`;
 const perdu = () => `<section class="page simple"><h1>Introuvable</h1><p class="gros">Cette page n'existe pas ou plus.</p><p><a class="pill" href="#/">Retour à l'accueil</a></p></section>`;
 
 /* ---------- Logo animé et orbite de l'accueil ---------- */
@@ -181,6 +190,7 @@ function route(premiere) {
   else if (p === "avis" && (a = avis.find(x => x.id === id))) { html = fiche(a); titre = a.titre; }
   else if (p === "inscription") { html = inscription(); titre = "Inscription"; }
   else if (p === "support") { html = support(); titre = "Support"; }
+  else if (p === "confidentialite") { html = confidentialite(); titre = "Confidentialité"; }
   else { html = perdu(); titre = "Introuvable"; }
   if (stop) { stop(); stop = null; }
   main.innerHTML = html; document.title = titre ? `${titre} | Noctis` : "Noctis";

@@ -159,3 +159,5 @@ a:hover>.cover>*{transform:scale(1.045)}
 /* Contour discret pour que les affiches noires se detachent en mode nuit */
 [data-theme=nuit] .cover{outline:1px solid var(--ligne);outline-offset:-1px}
 [data-theme=nuit] .satellite{box-shadow:0 0 0 1.5px #5d6165,0 0 0 4px var(--fond)}
+
+.legal h2{font-size:clamp(20px,2vw,26px);margin:36px 0 10px}.legal>p{max-width:62ch}.legal .note{margin-top:40px}.legal p a,.note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
